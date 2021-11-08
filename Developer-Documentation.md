@@ -237,30 +237,56 @@ Tells us the variants and versions we can choose from when writing our spec.
 
 Next we will create a develop spec. This is how we notify spack that we will be wanting to modify the source code for a given package.
 ***In order for the source of a develop spec there must be an associated root spec.*** This is why we added 3 packages as root specs in the previous section.  If we just wanted to develop the `exawind` package we wouldn't need to add the others.
+
 Typically all of the packages that spack will install will be cached away inside spec and the 
 contents of the builds are not readily available or modifiable.
 However, a develop spec is one where you can control the source code location and when you make changes to it spack will do an incremental build.
 
-We can choose to let spack clone the git repo for us by running
+There are two recommended ways for specifying a develop spec and we will illustrate them both with our two develop packages for this tutorial environment.
 
+### Method 1: Use the default repo and branch for the develop clone
+The first is to let spack use the package's default repo and branch.  
+```console
+spack manager develop nalu-wind@master
 ```
-spack develop nalu-wind@master
-```
-This will create the directory `demo/nalu-wind` that will be a clone of
-the `nalu-wind` source code.
+You will notice that to add a spack develop the spec also has a version.
+This is a minimal _concrete_ spec because it has a package name (`nalu-wind`) and version (`master`).
+It is recommended that you always use the minimal concrete spec for the develop command. If you forget the version you will get an error indicating that you need to specify a concrete spec.
 
-Or we can clone the repo ourselves and tell spack where to point to for the source code
+When you run the command above spack will clone the repository to the same directory where the `spack.yaml` resides and update the `spack.yaml` file. We will show the updated `spack.yaml` after showing the second method.
+
+### Method 2: Specify the repo and branch for the develop clone
+The second method allows you to pick a specific branch and/or fork for your clone operation.
+```console
+spack manager develop --branch-repo https://github.com/trilinos/trilinos someFeatureBranch trilinos@develop
 ```
-git clone https://github.com/Exawind/nalu-wind.git
-spack develop --path nalu-wind nalu-wind@master
+In this case we give the url for fork/repo and the branch in addition to the concrete spec. The mechanics from this point on are virtually identical to method 1.
+
+Now if you look at the `spack.yaml` you will see a new section and two new entries indicating the develop specs. 
+
+```yaml
+#spack.yaml
+spack:
+  include:
+  - include.yaml
+
+  concretization: together
+  view: false
+  specs:
+  - exawind
+  - nalu-wind
+  - trilinos
+  develop:
+    nalu-wind:
+      spec: nalu-wind@master
+    trilinos:
+      spec: trilinos@develop
 ```
 
-You will notice that to add a spack develop spec you need the package name (`nalu-wind`) and a version (`master`).
-This tells spack what repo to clone if you are going to have spack clone it.
-You may also wonder why we are using `nalu-wind` instead of `nalu-wind`.
-`nalu-wind` is a package we've added in spack-manager to make it easier for developer workflow.
-We've also created `amr-wind` and `exawind` packages, but the none developer versions are also acceptable.
-If you have any questions about the packages or can't remember the options for the spec's you can run `spack info [package]` to get information about any package.
+Now that the develop specs are setup you can make any changes you want to the source. You can create new branches, add remotes, etc.
+From this point on this is just a location where spack is going to look for changes and rebuild the source from.
+
+## Concretize and install
 
 Now that we've added a develop spec we can concretize.
 This is how spack finalizes the environment withe the requirements and constraints communicated through the `spack.yaml` file.

@@ -425,7 +425,7 @@ There will be a Cuda version of AMR-Wind and Exawind and a host only version of 
 Note that because the `concretization` flag was set to `separately` each line in the root spec section will be concretized by itself.
 This is a key difference between the styles listed in [Add root specs](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#adding-root-specs).
 
-Note that if you wanted to run the tests for a package that had a Cuda and non-Cuda build in the same environment you'd need to add that differentiator to the specs when using spack commands i.e (`spack cd -b amr-wind+cuda`, `spack build-env amr-wind+cuda ctest`, etc).
+Note that if you wanted to run the tests for a package that had a Cuda and non-Cuda build in the same environment you'd need to add that differentiator to the specs when using spack commands i.e (`spack cd -b amr-wind+cuda && spack build-env amr-wind+cuda ctest`, etc).
 
 Spack also allows for [matrix builds](https://spack.readthedocs.io/en/latest/environments.html#spec-matrices) if there are a lot of slightly different combinations you'd like to build.
 

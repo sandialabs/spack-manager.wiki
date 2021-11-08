@@ -44,19 +44,56 @@ This following [outline](https://github.com/psakievich/spack-manager/wiki/Develo
 First setup spack-manager following the [setup instructions](https://github.com/psakievich/spack-manager/wiki/Setting-up-spack-manager)
 
 ## Create an environment
-Next we will setup a development environment.
+Next we will create a spack environment.  We will do this using the `spack manager create-env` command.  
+All commands in spack have a ready help section that can be accessed with the `-h` or `--help` arguments.
+For example `spack manager -h` provides the following output:
+```console
+# spack manager -h
+usage: spack manager [-h] spack-manager commands ...
 
-To do this we can use the spack-manager convenience script `create_machine_spack_environment.py`.
-This script will populate a directory with the [yaml files](https://spack.readthedocs.io/en/latest/configuration.html) that will define the spack [environment](https://spack.readthedocs.io/en/latest/environments.html).
-We will specify the compilers, packages and configuration settings that are going to control the build environment.
-Luckily, `create_machine_spack_environment.py` will leverage the collective knowledge stored in the spack-manager repository to setup these things for you.
+commands that are specific to spack-manager
 
-So to let's create the build environment. Let's assume we are on one of the Sandia ascicgpu machines and we'd like to do some work in cuda for nalu-wind.
-Run the following command:
+positional arguments:
+  spack-manager commands
+    create-env          convenience script for setting up a spack environment
+    develop             a more intuitieve interface for spack develop
+    find-machine        get the current machine detected by spack-manager
 
-`create_machine_spack_environment.py --directory demo --spec 'nalu-wind+cuda cuda_arch=70'`
+optional arguments:
+  -h, --help            show this help message and exit
+```
+Any of the subcommands in `spack manager` are custom extension commands that have been written to work with the other data embedded in `spack-manager`.
 
-This command will create the directory `demo` and copy/create files that we need for the environment.
+The `spack manager create-env` command has several optional arguments, but for the sake of the tutorial we will only use one argument `-d` to specify a directory where we want to create our environment.
+
+So to create our environment we can run:
+```console
+spack manager create-env -d $SPACK_MANAGER/environments/demo
+```
+and a directory will be created at this location that gets populated with all the machine specific data stored in spack-manager.
+The `$SPACK_MANAGER/environments` directory is a holding location for environments, but it is not required for you to create environments there.  Feel free to create them any where on the filesystem.
+
+If we navigate to this directory you will see two files:
+```console
+# ls -lh $SPACK_MANAGER/environments/demo
+include.yaml  spack.yaml
+```
+
+`include.yaml` is a concatenation of all the machine specific information (`packages.yaml`, 'compilers.yaml`, configs.yaml` etc.).
+This includes the available compilers, package preferences, and configuration settings.
+Further details of the config files are outside the scope of this tutorial but can be found
+in the [spack configuration files documentation](https://spack.readthedocs.io/en/latest/configuration.html).
+
+`spack.yaml` is what will define our environment and its contents will look like this:
+```yaml
+spack:
+  include:
+  - include.yaml
+
+  concretization: together
+  view: false
+  specs:
+```
 
 ## Activating an environment
 To activate this environment run:

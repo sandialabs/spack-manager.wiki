@@ -161,11 +161,82 @@ spack:
   specs:
   - exawind ^nalu-wind ^trilinos
 ```
-These two `spack.yaml` files are functionally equivalent.  
+These two `spack.yaml` files are functionally equivalent. Details on specifying specs can be found [here](https://spack.readthedocs.io/en/latest/basic_usage.html#specs-dependencies), and the scenarios for using one syntax over the other is discussed in the [advanced concepts](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#advanced-topics) section of this tutorial.
+
+One very helpful command for configuring the correct specs for each package is `spack info [package]`.
+For example
+```console
+# spack info nalu-wind
+CMakePackage:   nalu-wind
+
+Description:
+    Nalu-Wind: Wind energy focused variant of Nalu.
+
+Homepage: https://nalu-wind.readthedocs.io
+
+Maintainers: @jrood-nrel
+
+Externally Detectable: 
+    False
+
+Tags: 
+    ecp  ecp-apps
+
+Preferred version:  
+    master    [git] https://github.com/exawind/nalu-wind.git on branch master
+
+Safe versions:  
+    master    [git] https://github.com/exawind/nalu-wind.git on branch master
+
+Deprecated versions:  
+    None
+
+Variants:
+    Name [Default]                 Allowed values          Description
+    ===========================    ====================    =======================================
+
+    abs_tol [1e-15]                                        Absolute tolerance for regression tests
+    boost [off]                    on, off                 Enable Boost integration
+    build_type [RelWithDebInfo]    Debug, Release,         CMake build type
+                                   RelWithDebInfo,         
+                                   MinSizeRel              
+    catalyst [off]                 on, off                 Compile with Catalyst support
+    cuda [off]                     on, off                 Build with CUDA
+    cuda_arch [none]               none, 60, 75, 35,       CUDA architecture
+                                   12, 72, 62, 53, 70,     
+                                   50, 13, 20, 37, 52,     
+                                   80, 32, 86, 10, 21,     
+                                   11, 30, 61              
+    fftw [off]                     on, off                 Compile with FFTW support
+    hypre [off]                    on, off                 Compile with Hypre support
+    ipo [off]                      on, off                 CMake interprocedural optimization
+    openfast [off]                 on, off                 Compile with OpenFAST support
+    pic [on]                       on, off                 Position independent code
+    rel_tol [1e-12]                                        Relative tolerance for regression tests
+    tioga [off]                    on, off                 Compile with Tioga support
+    wind-utils [off]               on, off                 Build wind-utils
+
+Installation Phases:
+    cmake    build    install
+
+Build Dependencies:
+    boost  cmake  cuda  fftw  hypre  kokkos-nvcc-wrapper  mpi  nccmp  netcdf-c  openfast  tioga  trilinos  trilinos-catalyst-ioss-adapter  yaml-cpp
+
+Link Dependencies:
+    boost  cuda  fftw  hypre  mpi  nccmp  netcdf-c  openfast  tioga  trilinos  trilinos-catalyst-ioss-adapter  yaml-cpp
+
+Run Dependencies:
+    None
+
+Virtual Packages: 
+    None
+```
+Tells us the variants and versions we can choose from when writing our spec.
 
 ## Add develop specs
 
-Next we will create a develop spec.
+Next we will create a develop spec. This is how we notify spack that we will be wanting to modify the source code for a given package.
+***In order for the source of a develop spec there must be an associated root spec.*** This is why we added 3 packages as root specs in the previous section.  If we just wanted to develop the `exawind` package we wouldn't need to add the others.
 Typically all of the packages that spack will install will be cached away inside spec and the 
 contents of the builds are not readily available or modifiable.
 However, a develop spec is one where you can control the source code location and when you make changes to it spack will do an incremental build.

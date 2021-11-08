@@ -84,7 +84,7 @@ This includes the available compilers, package preferences, and configuration se
 Further details of the config files are outside the scope of this tutorial but can be found
 in the [spack configuration files documentation](https://spack.readthedocs.io/en/latest/configuration.html).
 
-`spack.yaml` is what will define our environment and its contents will look like this:
+`spack.yaml` is what will define our environment and its contents will currently look like this:
 ```yaml
 spack:
   include:
@@ -94,44 +94,28 @@ spack:
   view: false
   specs:
 ```
+We will track changes to this file through out the rest of the tutorial.
+This file can be modified manually, or through spack commands.  In the tutorial we will use the latter of these two options.
 
 ## Activating an environment
+Next we will activate the environment. Activating an environment restricts spack's functionality to specifically what is defined
+in the environment. 
+
 To activate this environment run:
 ```
-spack env activate -d demo
+spack env activate -d $SPACK_MANAGER/environments/demo
 ```
 or use the shorthand function provided by spack:
 ```
-spacktivate demo
+spacktivate $SPACK_MANAGER/environments/demo
 ```
-Activating an environment restricts spack's functionality to specifically what is defined
-in the environment.
 
-The file that determines the spack environment is the `spack.yaml` file which you will see in
-`demo/spack.yaml`.
-If you look at the contents of this file you will see:
-```
-spack:
-  include:
-  - general_packages.yaml
-  - general_config.yaml
-  - general_repos.yaml
-  - machine_config.yaml
-  - machine_packages.yaml
-  - machine_compilers.yaml
-  concretization: together
-  view: false
-  specs:
-  - nalu-wind+cuda cuda_arch=70
-```
-The includes files are also located in the `demo` directory. 
-These contain machine specific (in this case ascicgpu) and general 
-configurations.
-The order they are listed in also determines the level of precedence the configuration files are given.
-These are copied from the machine specific [configs](../configs/) stored in the
-spack-manager repository.
-Further details of these files are outside the scope of this tutorial but can be found
-in the [spack configuration files documentation](https://spack.readthedocs.io/en/latest/configuration.html).
+Any directory with a valid `spack.yaml` can serve as the location for a spack environment, and you do not need to be in this directory when so long as the environment is active.  If you want to switch to another environment you can deactivate the current one `spack env deactivate` (or `despacktivate` for the shorthand version), and then activate another one.
+
+If you open a new shell and want to work in an environment you've already configured all you have to do is activate it.
+You can also query the current environment status with `spack env st`.
+
+
 
 The spec is what we set and determines how the packages will be built (TPLS, settings, etc.).
 Multiple specs can be added in a given environment but for the demo we will only have one.
@@ -239,61 +223,6 @@ is that unexpected changes might occur (python or git version may change).
 
 To do incremental builds you can re-run `spack install`, or if you've already sourced `spack-build-env.txt` then you can navigate to the build directory and re-run `ninja` or `make` like it was a manual build outside of spack.
 
-## Quick Start
-
-Run these commands to install spack-manager and activate it:
-```
-git clone --recursive https://github.com/psakievich/spack-manager.git
-export SPACK_MANAGER=$PWD/spack-manager
-source $SPACK_MANAGER/start.sh
-```
-
-Setup an environment on ascicgpu:
-```
-create_machine_spack_environment.py --directory demo --spec 'nalu-wind+cuda cuda_arch=70'
-spacktivate demo
-```
-
-Add a development spec and concretize the environment:
-````
-spack develop nalu-wind@master
-spack concretize
-````
-This can be any package in the software stack, and you can add multiple develop
-specs into the environment.
-In this case we are only going to develop `nalu-wind` using the `master` branch.
-
-Now build:
-```
-spack install
-```
-
-You can now edit the files in `demo/nalu-wind` and rebuild by calling `spack install` again.
-Please note that this will only allow development in `nalu-wind`.
-If you wish to also develop in `trilinos` at the same time and run the `nalu-wind` tests you should also run:
-```
-spack develop trilinos@develop
-```
-to access the package with developer features for `trilinos`.
-Please note there is a [bug](https://github.com/spack/spack/issues/25370) with this in `spack` right now specifcally for the `trilinos` spec.
-To get around it run the command twice
-```
-spack develop trilinos@develop
-spack develop trilinos@develop
-```
-
-
-If you kill this shell you can get back to development environment by calling the following commands (assuming you have set the `SPACK_MANAGER` environment variable).
-```
-source $SPACK_MANAGER/start.sh # activate spack
-spacktivate [pathto]/demo # activate the development environment
-spack install # to build
-```
-or if you use the `useful_bash_functions.sh`
-```
-quick-start [pathto]/demo
-spack install
-```
 
 
 

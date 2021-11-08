@@ -1,5 +1,3 @@
-# Setup
-
 Setting up spack-manager is relatively simple.
 
 The first step is to pick a location where you'd like to keep spack-manager. 

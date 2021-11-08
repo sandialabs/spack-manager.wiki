@@ -102,11 +102,11 @@ Next we will activate the environment. Activating an environment restricts spack
 in the environment. 
 
 To activate this environment run:
-```
+```console
 spack env activate -d $SPACK_MANAGER/environments/demo
 ```
 or use the shorthand function provided by spack:
-```
+```console
 spacktivate $SPACK_MANAGER/environments/demo
 ```
 
@@ -115,7 +115,7 @@ Any directory with a valid `spack.yaml` can serve as the location for a spack en
 If you open a new shell and want to work in an environment you've already configured all you have to do is activate it.
 You can also query the current environment status with `spack env st`.
 
-
+## Adding root specs
 
 The spec is what we set and determines how the packages will be built (TPLS, settings, etc.).
 Multiple specs can be added in a given environment but for the demo we will only have one.

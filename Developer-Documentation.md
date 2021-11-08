@@ -11,32 +11,32 @@ The `spack develop` feature is simply a way of tagging specific software pieces 
 be able to modify the source code and have the changes
 propogate to its dependencies downstream through the `spack install` process.
 
-This following [outline](outline) also provides the key commands and can server as a quick-start guide.
+This following [outline](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#outline) also provides the key commands and can server as a quick-start guide.
 
 ## Outline
-1) [Setup spack-manager](#setup-spack-manager)
+1) [Setup spack-manager](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#setup-spack-manager)
     - `git clone --recurisve https://github.com/psakievich/spack-manager`
     - `export SPACK_MANAGER=$(pwd)/spack-manager`
     - `source $SPACK_MANAGER/start.sh`
-2) [Create an environment](#create-an-environment)
+2) [Create an environment](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#create-an-environment)
     - `spack manager create-env -d $SPACK_MANAGER/environments/demo`
-3) [Activating an environment](#activating-an-environment)
+3) [Activating an environment](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#activating-an-environment)
     - `spack env activate -d $SPACK_MANAGER/environments/demo`
-4) [Add root specs](#adding-root-specs)
+4) [Add root specs](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#adding-root-specs)
     - `spack add exawind+hypre ^nalu-wind ^trilinos`
-3) [Add develop specs](#add-develop-specs)
+3) [Add develop specs](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#add-develop-specs)
     - `spack manager develop --repo-branch https://github.com/trilinos/trilinos develop trilinos@develop`
     - `spack manager develop nalu-wind@master`
-4) [Concretize and install](#concretize-and-install)
+4) [Concretize and install](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#concretize-and-install)
     - `spack concretize`
     - `spack install`
-5) [Code changes and rebuilding](#code-changes-and-rebuilding)
+5) [Code changes and rebuilding](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#code-changes-and-rebuilding)
     - `spack cd -s trilinos # +code changes`
     - `spack install`
-6) [Running tests](#running-tests)
+6) [Running tests](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#running-tests)
     - `spack cd -b nalu-wind`
     - `spack build-env nalu-wind ./unittestX --gtest_filter=SomeFilter*`
-7) [Advanced topics](#advanced-topics)
+7) [Advanced topics](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#advanced-topics)
     a) Parallel builds
     b) Combinatoric builds
 

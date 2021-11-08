@@ -431,4 +431,5 @@ Spack also allows for [matrix builds](https://spack.readthedocs.io/en/latest/env
 
 ### Parallel builds
 
-Combinatoric builds are useful, but unfortunately the resources required to build also increase. Luckily spack provides a way to scale out the build using parallel processing. Install level parallelism can be achieved by launching multiple spack instances.  They will then build the DAG in parallel.  Further documentation can be found [here](https://spack.readthedocs.io/en/latest/packaging_guide.html?highlight=srun#install-level-build-parallelism).
+Combinatoric builds are useful, but unfortunately the resources required to build also increase. Luckily spack provides a way to scale out the build using additional parallel processing i.e. beyond `make -j N`. Install level parallelism can be achieved by launching multiple spack instances.  They will then build the DAG in parallel.  Further documentation can be found [here](https://spack.readthedocs.io/en/latest/packaging_guide.html?highlight=srun#install-level-build-parallelism).
+

@@ -9,9 +9,12 @@ which is a way to orgnaize the software you will be building/working with, simil
 (conda env, pyenv, etc).
 The `spack develop` feature is simply a way of tagging specific software pieces as ones which you want to
 be able to modify the source code and have the changes
-propogate to its dependencies downstream through the `spack install` process.
+propagate to its dependencies downstream through the `spack install` process.
 
-This following [outline](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#outline) also provides the key commands and can server as a quick-start guide.
+For this tutorial we will take a moderately complicated scenario to illustrate the value of `spack develop`.
+The scenario is you want to make changes in `Trilinos`, run the unit tests in `nalu-wind` and ensure the `exawind-driver` still builds.
+
+The following [outline](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#outline) can server as a quick-start guide since it provides the key commands for each step.
 
 ## Outline
 1) [Setup spack-manager](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#setup-spack-manager)
@@ -117,8 +120,50 @@ You can also query the current environment status with `spack env st`.
 
 ## Adding root specs
 
-The spec is what we set and determines how the packages will be built (TPLS, settings, etc.).
-Multiple specs can be added in a given environment but for the demo we will only have one.
+You may notice that at the bottom of the `spack.yaml` file there is an entry for `specs:`. These are called root specs.
+Root specs are what we tell spack we want in our environment.
+Spack solves for all the dependencies to create a full environment at the concretization stage.
+
+Root specs are either added as a list
+```console
+spack add exawind
+spack add nalu-wind
+spack add trilinos
+```
+which gives:
+```yaml
+#spack.yaml
+spack:
+  include:
+  - include.yaml
+
+  concretization: together
+  view: false
+  specs:
+  - exawind
+  - nalu-wind
+  - trilinos
+```
+
+Or the dependencies can be chained in a single spec like this:
+```console
+spack add exawind ^nalu-wind ^trilinos
+```
+which gives:
+```yaml
+#spack.yaml
+spack:
+  include:
+  - include.yaml
+
+  concretization: together
+  view: false
+  specs:
+  - exawind ^nalu-wind ^trilinos
+```
+These two `spack.yaml` files are functionally equivalent.  
+
+## Add develop specs
 
 Next we will create a develop spec.
 Typically all of the packages that spack will install will be cached away inside spec and the 

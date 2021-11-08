@@ -40,8 +40,8 @@ The following [outline](https://github.com/psakievich/spack-manager/wiki/Develop
     - `spack cd -b nalu-wind`
     - `spack build-env nalu-wind ./unittestX --gtest_filter=SomeFilter*`
 7) [Advanced topics](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#advanced-topics)
-    a) Parallel builds
-    b) Combinatoric builds
+    - Combinatoric builds    
+    - Parallel builds
 
 ## Setup spack-manager
 First setup spack-manager following the [setup instructions](https://github.com/psakievich/spack-manager/wiki/Setting-up-spack-manager)
@@ -393,8 +393,40 @@ To do incremental builds you can re-run `spack install`, or if you've already so
 
 Please note that this later option will only rebuild that one package while the former will also rebuild all of its dependencies.  So for the use case of modifying Trilinos and then running tests in Nalu-Wind it would make more sense to just run `spack install`.
 
+## Advanced topics
 
+This section is for a few advanced topics that are helpful for developing.
 
+### Combinatoric builds
 
+Spack gives the ability to build multiple configurations of the same software in the same environment.  A prime example of this would be a Cuda and non-Cuda build in the same environment.  Setting up an environment like this will allow you to build and test both combinations from the same source code.  Let's look at what a `spack.yaml` would look like for this case when we are developing Exawind, AMR-Wind and Nalu-Wind at the same time.
 
+```yaml
+#spack.yaml
+spack:
+  include:
+  - include.yaml
 
+  concretization: separately # important change
+  view: false
+  specs:
+  - exawind+cuda+amr_wind_gpu~nalu_wind cuda_arch=70 ^nalu-wind ^amr-wind
+  - exawind~cuda ^nalu-wind ^amr-wind
+  develop:
+    exawind:
+      spec: exawind@master
+    nalu-wind:
+      spec: nalu-wind@master
+    amr-wind:
+      spec: amr-wind@main
+```
+This will do 2 develop builds of all AMR-Wind and Exawind and 1 develop build of Nalu-Wind.  
+There will be a Cuda version of AMR-Wind and Exawind and a host only version of all 3 packages.
+Note that because the `concretization` flag was set to `separately` each line in the root spec section will be concretized by itself.
+This is a key difference between the styles listed in [Add root specs](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#adding-root-specs).
+
+Spack also allows for [matrix builds](https://spack.readthedocs.io/en/latest/environments.html#spec-matrices) if there are a lot of slightly different combinations you'd like to build.
+
+### Parallel builds
+
+Combinatoric builds are useful, but unfortunately the resources required to build also increase. Luckily spack provides a way to scale out the build using parallel processing. Install level parallelism can be achieved by launching multiple spack instances.  They will then build the DAG in parallel.  Further documentation can be found [here](https://spack.readthedocs.io/en/latest/packaging_guide.html?highlight=srun#install-level-build-parallelism).

@@ -40,8 +40,8 @@ This following [outline](https://github.com/psakievich/spack-manager/wiki/Develo
     a) Parallel builds
     b) Combinatoric builds
 
-##Setup spack-manager
-First setup spack-manager following the [setup instructions](#../docs/setup.md)
+## Setup spack-manager
+First setup spack-manager following the [setup instructions](https://github.com/psakievich/spack-manager/wiki/Setup)
 
 Another convenience feature you can add to your `bashrc` to help with this in the future is
 ```

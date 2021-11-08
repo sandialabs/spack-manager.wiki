@@ -41,19 +41,9 @@ This following [outline](https://github.com/psakievich/spack-manager/wiki/Develo
     b) Combinatoric builds
 
 ## Setup spack-manager
-First setup spack-manager following the [setup instructions](https://github.com/psakievich/spack-manager/wiki/Setup)
+First setup spack-manager following the [setup instructions](https://github.com/psakievich/spack-manager/wiki/Setting-up-spack-manager)
 
-Another convenience feature you can add to your `bashrc` to help with this in the future is
-```
-source $SPACK_MANAGER/scripts/useful_bash_functions.sh
-```
-This will give you access to several useful quick functions such as
-  1) `spack-start` to auto load spack for you
-  2) `quick-start` to auto load spack and activate an environment whose location you pass as the first argument
-
-The steps up to this point have just served to activate spack in the active shell.
-
-##Create an environment
+## Create an environment
 Next we will setup a development environment.
 
 To do this we can use the spack-manager convenience script `create_machine_spack_environment.py`.
@@ -68,7 +58,7 @@ Run the following command:
 
 This command will create the directory `demo` and copy/create files that we need for the environment.
 
-## 3) Activating an environment
+## Activating an environment
 To activate this environment run:
 ```
 spack env activate -d demo

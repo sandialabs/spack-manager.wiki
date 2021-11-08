@@ -420,7 +420,7 @@ spack:
     amr-wind:
       spec: amr-wind@main
 ```
-This will do 2 develop builds of all AMR-Wind and Exawind and 1 develop build of Nalu-Wind.  
+This will do 2 develop builds of AMR-Wind and Exawind and 1 develop build of Nalu-Wind.  
 There will be a Cuda version of AMR-Wind and Exawind and a host only version of all 3 packages.
 Note that because the `concretization` flag was set to `separately` each line in the root spec section will be concretized by itself.
 This is a key difference between the styles listed in [Add root specs](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#adding-root-specs).

@@ -18,7 +18,7 @@ The following [outline](https://github.com/psakievich/spack-manager/wiki/Develop
 
 ## Outline
 1) [Setup spack-manager](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#setup-spack-manager)
-    - `git clone --recurisve https://github.com/psakievich/spack-manager`
+    - `git clone --recursive https://github.com/psakievich/spack-manager`
     - `export SPACK_MANAGER=$(pwd)/spack-manager`
     - `source $SPACK_MANAGER/start.sh`
 2) [Create an environment](https://github.com/psakievich/spack-manager/wiki/Developer-Documentation#create-an-environment)

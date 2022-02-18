@@ -7,36 +7,37 @@
  - [What Developers need to know](https://psakievich.github.io/spack-manager/user_profiles/developers/developer_spack_minimum.html)
 2. [Snapshot Workflow Tutorial](https://psakievich.github.io/spack-manager/user_profiles/developers/snapshot_workflow.html) (20 min)
   - Eagle Snapshot Workflow Commands:
-    1. export SCRATCH=/scratch/${USER}
-    2. cd ${SCRATCH}
-    3. git clone --recursive https://github.com/psakievich/spack-manager.git
-    4. export SPACK_MANAGER=${SCRATCH}/spack-manager && source ${SPACK_MANAGER}/start.sh && spack-start
-    5. spack manager create-env --name exawind --spec 'exawind@master+hypre %gcc'
-    6. spack env activate -d ${SPACK_MANAGER}/environments/exawind
-    7. spack manager develop nalu-wind@master; spack manager develop exawind@master;
-    8. spack manager external --list
-    9. spack manager external --latest -v gcc
-    10. spack concretize -f
-    11. spack install
-    12. cd ${SPACK_MANAGER}/environments/exawind/nalu-wind
-    13. vi unit_tests.C
-    14. spack install
-    15. spack cd -b nalu-wind
-    16. spack build-env nalu-wind ./unittestX
+    1. `export SCRATCH=/scratch/${USER}`
+    2. `cd ${SCRATCH}`
+    3. `git clone --recursive https://github.com/psakievich/spack-manager.git`
+    4. `export SPACK_MANAGER=${SCRATCH}/spack-manager && source ${SPACK_MANAGER}/start.sh && spack-start`
+    5. `spack manager create-env --name exawind --spec 'exawind@master+hypre %gcc'`
+    6. `spack env activate -d ${SPACK_MANAGER}/environments/exawind`
+    7. `spack manager develop nalu-wind@master; spack manager develop exawind@master;`
+    8. `spack manager external --list`
+    9. `spack manager external --latest -v gcc`
+    10. `spack concretize -f`
+    11. `spack install`
+    12. `cd ${SPACK_MANAGER}/environments/exawind/nalu-wind`
+    13. `vi unit_tests.C`
+    14. `spack install`
+    15. `spack cd -b nalu-wind`
+    16. `spack build-env nalu-wind ./unittestX`
 3. [Quick-Command Workflow Tutorial](https://psakievich.github.io/spack-manager/user_profiles/developers/useful_commands.html) (10 min)
   - List of commands on ascicigpu
-    1. `quick-develop -h`
-    2. `quick-develop -d /scratch/psakiev/tutorial -s amr-wind@main+cuda cuda_arch=70`
-    3. `spack install`
-    4. `despacktivate`
-    5. `quick-activate /scratch/psakiev/tutorial`
-    6. `build-env-dive -h`
-    7. `build-env-dive amr-wind`
-    8. `./amr_wind_unit_test`
-    9. `make`
-    10. `exit`
-    11. `spack cd -e`
-    12. `ls -lh #discuss environment directory if there is time.` 
+    1. `export SCRATCH=/scratch/${USER}`
+    2. `quick-develop -h`
+    3. `quick-develop -d ${SCRATCH}/tutorial -s amr-wind@main+cuda cuda_arch=70`
+    4. `spack install`
+    5. `despacktivate`
+    6. `quick-activate /scratch/psakiev/tutorial`
+    7. `build-env-dive -h`
+    8. `build-env-dive amr-wind`
+    9. `./amr_wind_unit_test`
+    10. `make`
+    11. `exit`
+    12. `spack cd -e`
+    13. `ls -lh #discuss environment directory if there is time.` 
 4. Additional Q&A (10 min)
 
 Other Topics:

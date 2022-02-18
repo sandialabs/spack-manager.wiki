@@ -1,4 +1,4 @@
-# Developer Tutorial
+# Developer Tutorial (Note this is outdated, but leaving in place until we move it to the docs)
 
 In this tutorial we will look at how to setup a developer workflow using some helper scripts
 provided by spack-manager.

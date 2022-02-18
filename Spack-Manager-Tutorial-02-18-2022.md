@@ -35,7 +35,8 @@
     8. `./amr_wind_unit_test`
     9. `make`
     10. `exit`
-    11. `spack cd -e` 
+    11. `spack cd -e`
+    12. `ls -lh #discuss environment directory if there is time.` 
 4. Additional Q&A (10 min)
 
 Other Topics:

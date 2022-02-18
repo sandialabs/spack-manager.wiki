@@ -16,4 +16,3 @@ Other Topics:
 - How to add your own CMake flags
 - How to edit `spack.yaml`
 - What are the directories in Spack-Manager
-- 

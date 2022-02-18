@@ -30,7 +30,7 @@
     3. `quick-develop -d ${SCRATCH}/tutorial -s amr-wind@main+cuda cuda_arch=70`
     4. `spack install`
     5. `despacktivate`
-    6. `quick-activate /scratch/psakiev/tutorial`
+    6. `quick-activate ${SCRATCH}/tutorial`
     7. `build-env-dive -h`
     8. `build-env-dive amr-wind`
     9. `./amr_wind_unit_test`

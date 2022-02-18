@@ -42,6 +42,7 @@
 
 Other Topics:
 - [FAQ](https://psakievich.github.io/spack-manager/general/FAQ.html)
+- Monthly information sessions?
 - In's and outs of `spack manager external`
 - CMake script
 - How to add your own CMake flags

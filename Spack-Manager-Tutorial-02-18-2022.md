@@ -42,6 +42,7 @@
 
 Other Topics:
 - [FAQ](https://psakievich.github.io/spack-manager/general/FAQ.html)
+- Pre commands for `quick-develop` for customization
 - Monthly information sessions?
 - In's and outs of `spack manager external`
 - CMake script

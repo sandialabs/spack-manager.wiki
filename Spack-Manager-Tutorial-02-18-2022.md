@@ -6,6 +6,23 @@
  - [Inspirations and lessons learned from Exawind Builder](https://psakievich.github.io/spack-manager/general/history.html)
  - [What Developers need to know](https://psakievich.github.io/spack-manager/user_profiles/developers/developer_spack_minimum.html)
 2. [Snapshot Workflow Tutorial](https://psakievich.github.io/spack-manager/user_profiles/developers/snapshot_workflow.html) (20 min)
+  - Eagle Snapshot Workflow Commands:
+    1. export SCRATCH=/scratch/${USER}
+    2. cd ${SCRATCH}
+    3. git clone --recursive https://github.com/psakievich/spack-manager.git
+    4. export SPACK_MANAGER=${SCRATCH}/spack-manager && source ${SPACK_MANAGER}/start.sh && spack-start
+    5. spack manager create-env --name exawind --spec 'exawind@master+hypre %gcc'
+    6. spack env activate -d ${SPACK_MANAGER}/environments/exawind
+    7. spack manager develop nalu-wind@master; spack manager develop exawind@master;
+    8. spack manager external --list
+    9. spack manager external --latest -v gcc
+    10. spack concretize -f
+    11. spack install
+    12. cd ${SPACK_MANAGER}/environments/exawind/nalu-wind
+    13. vi unit_tests.C
+    14. spack install
+    15. spack cd -b nalu-wind
+    16. spack build-env nalu-wind ./unittestX
 3. [Quick-Command Workflow Tutorial](https://psakievich.github.io/spack-manager/user_profiles/developers/useful_commands.html) (10 min)
 4. Additional Q&A (10 min)
 

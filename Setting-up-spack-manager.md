@@ -14,20 +14,23 @@ You will also need to set the `SPACK_MANAGER` environment variable so it points 
 export SPACK_MANAGER=$(pwd)/spack-manager
 ```
 
-Now source the start script:
+Now source the start script to load all the Spack-Manager functions into your shell:
 ```
 source $SPACK_MANAGER/start.sh
 ```
 
-That's it! Now you can start using spack-manager.
+To start using Spack based features you need to run
+```
+spack-start
+```
+or you can use one of our [quick-commands](https://psakievich.github.io/spack-manager/user_profiles/developers/useful_commands.html) which will run `spack-start` for you.
+That's it! Now you can start using Spack-Manager.
 
-Additionally, there is a set of bash conveneince scripts in the repo that can also be helpful.
-It is advised that you set the `SPACK_MANAGER` variable and source these scripts in your default bash setup (`bashrc` or `bash_profile`):
 
 ```
 # Suggested additions to bashrc
 export SPACK_MANAGER=/path/to/your/install
-source ${SPACK_MANAGER}/scripts/useful_bash_functions.sh
+source ${SPACK_MANAGER}/start.sh
 ```
 
 Once you have those set you can just open a new shell and type `spack-start` to activate spack-manager.

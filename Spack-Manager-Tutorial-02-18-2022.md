@@ -33,3 +33,30 @@ Other Topics:
 - How to add your own CMake flags
 - How to edit `spack.yaml`
 - What are the directories in Spack-Manager
+
+Example CMake Script for Nalu-Wind on Eagle:
+```
+#!/bin/bash
+
+COMPILER=gcc
+TRILINOS_ROOT_DIR=/projects/exawind/exawind-snapshots/views/${COMPILER}
+YAML_ROOT_DIR=/projects/exawind/exawind-snapshots/views/${COMPILER}
+HYPRE_ROOT_DIR=/projects/exawind/exawind-snapshots/views/${COMPILER}
+
+module use /projects/exawind/exawind-snapshots/modules
+module load mpt exawind-${COMPILER}
+which cmake
+which mpirun
+
+cmake \
+  -DCMAKE_CXX_COMPILER:STRING=mpicxx \
+  -DCMAKE_Fortran_COMPILER:STRING=mpif90 \
+  -DTrilinos_DIR:PATH=${TRILINOS_ROOT_DIR} \
+  -DYAML_DIR:PATH=${YAML_CPP_ROOT_DIR} \
+  -DENABLE_HYPRE:BOOL=ON \
+  -DHYPRE_DIR:PATH=${HYPRE_ROOT_DIR} \
+  -DCMAKE_BUILD_TYPE:STRING=RELEASE \
+  -DENABLE_DOCUMENTATION:BOOL=OFF \
+  -DENABLE_TESTS:BOOL=ON \
+  .. && nice make -j 16
+```

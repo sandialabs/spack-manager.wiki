@@ -24,6 +24,18 @@
     15. spack cd -b nalu-wind
     16. spack build-env nalu-wind ./unittestX
 3. [Quick-Command Workflow Tutorial](https://psakievich.github.io/spack-manager/user_profiles/developers/useful_commands.html) (10 min)
+  - List of commands on ascicigpu
+    1. `quick-develop -h`
+    2. `quick-develop -d /scratch/psakiev/tutorial -s amr-wind@main+cuda cuda_arch=70`
+    3. `spack install`
+    4. `despacktivate`
+    5. `quick-activate /scratch/psakiev/tutorial`
+    6. `build-env-dive -h`
+    7. `build-env-dive amr-wind`
+    8. `./amr_wind_unit_test`
+    9. `make`
+    10. `exit`
+    11. `spack cd -e` 
 4. Additional Q&A (10 min)
 
 Other Topics:

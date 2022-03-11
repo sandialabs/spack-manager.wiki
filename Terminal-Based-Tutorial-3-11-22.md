@@ -57,11 +57,11 @@ quick-develop -s exawind@main+openfast+cuda+amr_wind_gpu~nalu_wind_gpu cuda_arch
 Once build is done let's run some tests
 ```console
 spack cd -b amr-wind
-spack build-env amr-wind ./amr_wind_unit_test
+spack build-env amr-wind ./amr_wind_unit_tests
 cd ${HOME}
 spack env st
 build-env-dive amr-wind
-./amr_wind_unit_test
+./amr_wind_unit_tests
 make
 exit
 spack env deactivate 

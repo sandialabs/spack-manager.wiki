@@ -1,6 +1,7 @@
 Introduction (10 min)
 * Review Spack-Manager
   *  Focus is on Exawind developers and developer workflow. System level questions/discussion can be held at the end.
+  *  `spack graph exawind+openfast+hypre`
 * [3 things developers need to know about Spack](https://psakievich.github.io/spack-manager/user_profiles/developers/developer_spack_minimum.html)
 * [FAQ](https://psakievich.github.io/spack-manager/general/FAQ.html)
 
@@ -32,8 +33,8 @@ mkdir amr-dev && cd amr-dev
 # clone or symlink amr-wind
 git clone --recursive https://github.com/Exawind/amr-wind
 # ln -s /path/to/my/amr-wind amr-wind
-quick-develop -h 
-quick-develop -s amr-wind@main
+quick-create-dev -h 
+quick-create-dev -s amr-wind@main
 # discuss what is going on in each step
 spack install
 ```
